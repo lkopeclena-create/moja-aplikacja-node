@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: typer-ms2026
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: typer-db
+    databaseName: typer_ms2026
+    user: typer
