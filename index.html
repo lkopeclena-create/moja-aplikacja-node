@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lena Wilków 2026">
+<meta name="theme-color" content="#0d4a1c">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Lena Wilków</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --gold:#f0c93a;--green:#2ecc71;
+  --surface:#fffffff7;--text:#0a2010;--text2:#2d5a3a;--text3:#7aaa84;
+  --red:#c0392b;--amber:#e67e22;
+  --border:rgba(0,80,30,0.13);
+  --r:14px;--nav:64px;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+}
+html,body{height:100%;overflow:hidden;background:#0d4a1c;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);display:flex;flex-direction:column;overscroll-behavior:none;}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,0.025) 0,rgba(255,255,255,0.025) 1px,transparent 1px,transparent 56px),
+  linear-gradient(175deg,#0f6b25 0%,#0d4a1c 35%,#0a3d17 65%,#092f12 100%);}
+
+/* ── LOGIN ── */
+#ls{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:calc(var(--st)+1rem) 1.25rem calc(var(--sb)+1rem);overflow-y:auto;}
+.lcard{width:100%;max-width:390px;background:rgba(8,35,16,0.97);border:1px solid rgba(240,201,58,0.3);border-radius:24px;padding:1.8rem 1.4rem 1.6rem;box-shadow:0 24px 64px rgba(0,0,0,0.55);}
+.lhero{text-align:center;margin-bottom:1.5rem;}
+.lball{width:66px;height:66px;border-radius:50%;margin:0 auto 11px;background:linear-gradient(135deg,#c9a227,#f0c93a);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 6px 24px rgba(201,162,39,0.45);animation:flt 3s ease-in-out infinite;}
+@keyframes flt{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.ltitle{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);letter-spacing:.06em;}
+.lsub{font-size:11px;color:rgba(255,255,255,0.35);margin-top:3px;}
+.ltabs{display:flex;background:rgba(0,0,0,.4);border-radius:12px;padding:3px;margin-bottom:1.3rem;gap:2px;}
+.ltab{flex:1;padding:8px 4px;border:none;background:none;cursor:pointer;border-radius:10px;font-size:11px;color:rgba(255,255,255,.4);font-family:'DM Sans',sans-serif;font-weight:600;transition:.2s;}
+.ltab.on{background:linear-gradient(135deg,#1a7030,#1d8038);color:var(--gold);}
+.fp{display:none;}.fp.on{display:block;}
+.fld{margin-bottom:11px;}
+.fld label{display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.36);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+.fld input,.fld select{width:100%;padding:12px 13px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);border-radius:11px;color:#fff;font-size:16px;outline:none;transition:.2s;font-family:'DM Sans',sans-serif;}
+.fld input:focus,.fld select:focus{border-color:#2ecc71;background:rgba(255,255,255,.1);}
+.fld input::placeholder{color:rgba(255,255,255,.2);}
+.lbtn{width:100%;padding:13px;margin-top:2px;background:linear-gradient(135deg,#1a7030,#208a3a);border:1.5px solid rgba(240,201,58,.22);border-radius:12px;color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.1em;cursor:pointer;transition:.15s;}
+.lbtn:active{transform:scale(.98);}
+.fmsg{border-radius:9px;padding:8px 12px;font-size:13px;margin-top:9px;display:none;font-weight:500;}
+.fmsg.err{background:rgba(192,57,43,.2);border:1px solid rgba(192,57,43,.4);color:#f1948a;}
+.fmsg.ok{background:rgba(46,204,113,.15);border:1px solid rgba(46,204,113,.35);color:#7dcf8e;}
+
+/* ── APP ── */
+#app{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;}
+#app.on{display:flex;}
+.hdr{flex-shrink:0;background:linear-gradient(180deg,rgba(8,40,18,.98),rgba(10,55,22,.95));border-bottom:1px solid rgba(240,201,58,.15);padding:calc(var(--st)+10px) 16px 10px;display:flex;align-items:center;gap:10px;}
+.hlogo{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold);letter-spacing:.06em;line-height:1;}
+.hlogo small{display:block;font-family:'DM Sans',sans-serif;font-size:9px;color:rgba(255,255,255,.35);font-weight:500;}
+.upill{display:flex;align-items:center;gap:5px;background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.2);border-radius:999px;padding:5px 11px;margin-left:auto;}
+.upill span{font-size:12px;color:#7dcf8e;font-weight:600;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.xbtn{width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,.07);cursor:pointer;font-size:13px;color:rgba(255,255,255,.35);}
+.xbtn:active{background:rgba(192,57,43,.3);color:#f1948a;}
+
+.content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px calc(var(--sb)+var(--nav)+8px);}
+.content::-webkit-scrollbar{display:none;}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:150;background:rgba(6,28,13,.97);border-top:1px solid rgba(240,201,58,.12);display:flex;padding-bottom:var(--sb);backdrop-filter:blur(16px);}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px 8px;border:none;background:none;cursor:pointer;color:rgba(255,255,255,.3);gap:3px;min-height:var(--nav);}
+.nb .ni{font-size:22px;transition:transform .2s;}
+.nb .nl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.nb.on{color:var(--gold);}
+.nb.on .ni{transform:scale(1.15);}
+.nb.hid{display:none;}
+
+/* ── SECTIONS ── */
+.sec{display:none;animation:fu .2s ease;}
+.sec.on{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* ── QUEUE BANNER ── */
+.qbanner{border-radius:var(--r);padding:13px;margin-bottom:11px;border:1px solid;}
+.qbanner.open{background:rgba(46,204,113,.1);border-color:rgba(46,204,113,.28);}
+.qbanner.locked{background:rgba(192,57,43,.1);border-color:rgba(192,57,43,.28);}
+.qbrow{display:flex;align-items:center;gap:7px;}
+.qdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.qdot.g{background:#2ecc71;animation:pls 1.5s infinite;}
+.qdot.r{background:#e74c3c;}
+@keyframes pls{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+.qbtitle{font-size:13px;font-weight:700;}
+.qbtitle.g{color:#7dcf8e;}.qbtitle.r{color:#f1948a;}
+.qbsub{font-size:11px;margin-top:4px;line-height:1.4;}
+.qbsub.g{color:rgba(125,207,142,.7);}.qbsub.r{color:rgba(241,148,138,.7);}
+.countdown{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.08em;margin-top:4px;color:#2ecc71;}
+
+/* ── QUEUE NAV ── */
+.qnav{display:flex;gap:5px;overflow-x:auto;margin-bottom:11px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.qnav::-webkit-scrollbar{display:none;}
+.qnavbtn{flex-shrink:0;padding:6px 12px;font-size:11px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);cursor:pointer;color:rgba(255,255,255,.55);font-weight:600;white-space:nowrap;transition:.15s;}
+.qnavbtn.on{background:var(--gold);color:#0a2010;border-color:var(--gold);}
+.qnavbtn.done{border-color:rgba(46,204,113,.4);color:#7dcf8e;background:rgba(46,204,113,.1);}
+
+/* ── MATCH CARD ── */
+.mc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px;overflow:hidden;border-left:3px solid var(--green);}
+.mc.fin{border-left-color:var(--gold);border-left-width:4px;}
+.mc.lck{border-left-color:#e74c3c;}
+.mch{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#f8fdf9;border-bottom:1px solid var(--border);}
+.mchd{font-size:11px;color:var(--text2);font-weight:600;}
+.ptag{font-size:10px;padding:2px 7px;border-radius:999px;background:#e8f5e9;color:#1b5e20;font-weight:700;text-transform:uppercase;}
+.mcb{padding:12px;}
+.trow{display:flex;align-items:center;gap:8px;}
+.team{flex:1;font-size:13px;font-weight:700;color:var(--text);line-height:1.2;}
+.team.r{text-align:right;}
+.sbox{display:flex;align-items:center;gap:5px;flex-shrink:0;}
+.si{width:46px;height:46px;text-align:center;font-size:20px;font-weight:700;border:2px solid #b2dfdb;border-radius:10px;background:#f0faf5;color:var(--text);font-family:'Bebas Neue',sans-serif;-webkit-appearance:none;appearance:none;}
+.si:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(46,204,113,.2);}
+.ssep{font-size:20px;font-weight:700;color:var(--text3);font-family:'Bebas Neue',sans-serif;}
+.lscore{display:flex;align-items:center;font-size:22px;font-weight:700;font-family:'Bebas Neue',sans-serif;padding:5px 13px;background:#f0faf5;border-radius:10px;border:2px solid #b2dfdb;color:var(--text);gap:3px;}
+.mcf{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:7px 12px;border-top:1px solid var(--border);background:#fafffe;}
+.badge{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:#f0f7f1;color:var(--text2);font-weight:600;}
+.badge.sv{background:#e8f5e9;color:#1b5e20;border-color:#a5d6a7;}
+.badge.p3{background:#e8f5e9;color:#1b5e20;border-color:#a5d6a7;font-weight:700;}
+.badge.p1{background:#fff3e0;color:var(--amber);border-color:#ffcc80;}
+.badge.p0{background:#fdecea;color:var(--red);border-color:#ef9a9a;}
+.badge.res{background:#e3f2fd;color:#1565c0;border-color:#90caf9;}
+.lmsg{font-size:11px;color:#e74c3c;font-weight:600;}
+.sbtn{padding:9px 17px;background:linear-gradient(135deg,#1a7030,#20903c);color:var(--gold);border:none;border-radius:999px;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:.07em;cursor:pointer;}
+.sbtn:active{transform:scale(.97);}
+
+/* ── RANKING ── */
+.rc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:6px;display:flex;align-items:center;}
+.rc.me{border-color:#2ecc71;border-width:2px;}
+.rpos{width:50px;text-align:center;font-size:22px;padding:14px 0;flex-shrink:0;}
+.rinfo{flex:1;padding:12px 4px;}
+.rname{font-size:15px;font-weight:700;color:var(--text);}
+.rsub{font-size:11px;color:var(--text3);margin-top:2px;}
+.rpts{padding:12px 13px;text-align:center;flex-shrink:0;border-left:1px solid var(--border);}
+.pnum{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#1b5e20;line-height:1;}
+.plbl{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);font-weight:700;}
+
+/* ── FILTER ROW ── */
+.frow{display:flex;gap:5px;overflow-x:auto;padding-bottom:3px;margin-bottom:11px;scrollbar-width:none;}
+.frow::-webkit-scrollbar{display:none;}
+.fbtn{flex-shrink:0;padding:6px 13px;font-size:11px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);cursor:pointer;color:rgba(255,255,255,.55);font-weight:600;white-space:nowrap;transition:.15s;}
+.fbtn.on{background:var(--gold);color:#0a2010;border-color:var(--gold);}
+.phdr{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.1em;color:var(--gold);padding:6px 10px;background:rgba(0,0,0,.25);border-radius:9px;border-left:3px solid var(--gold);margin:12px 0 8px;}
+.phdr:first-child{margin-top:0;}
+
+/* ── RESULT CARD ── */
+.resc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px;overflow:hidden;}
+.resch{padding:6px 12px;background:#f8fdf9;border-bottom:1px solid var(--border);font-size:11px;font-weight:600;color:var(--text2);display:flex;justify-content:space-between;align-items:center;}
+.rescb{padding:9px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.resname{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;}
+
+/* ── ADMIN ── */
+.atab-row{display:flex;gap:2px;background:rgba(0,0,0,.35);border-radius:11px;padding:3px;margin-bottom:14px;}
+.atab{flex:1;padding:8px 4px;border:none;background:none;cursor:pointer;border-radius:9px;font-size:11px;color:rgba(255,255,255,.4);font-family:'DM Sans',sans-serif;font-weight:600;transition:.2s;white-space:nowrap;}
+.atab.on{background:linear-gradient(135deg,#1a7030,#1d8038);color:var(--gold);}
+.apanel{display:none;}.apanel.on{display:block;}
+.acard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:14px;margin-bottom:12px;}
+.asub{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.08em;color:rgba(255,255,255,.5);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.asub::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1);}
+.prow{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+.prow:last-child{border-bottom:none;}
+.pinfo{flex:1;}
+.pname{font-size:14px;font-weight:600;color:rgba(255,255,255,.9);}
+.pmeta{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px;}
+.dbtn{width:32px;height:32px;border-radius:50%;border:1px solid rgba(192,57,43,.4);background:rgba(192,57,43,.12);cursor:pointer;color:#f1948a;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.af{margin-bottom:9px;}
+.af label{display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.33);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.af input,.af select,.af textarea{width:100%;padding:11px 12px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);border-radius:9px;color:#fff;font-size:16px;outline:none;transition:border-color .15s;font-family:'DM Sans',sans-serif;}
+.af input:focus,.af select:focus,.af textarea:focus{border-color:#2ecc71;}
+.af input::placeholder,.af textarea::placeholder{color:rgba(255,255,255,.2);}
+.af textarea{font-size:14px;resize:vertical;min-height:60px;}
+.abtn{width:100%;padding:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);border-radius:9px;color:rgba(255,255,255,.75);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;text-align:center;margin-top:4px;}
+.abtn.p{background:linear-gradient(135deg,#1a7030,#20903c);color:var(--gold);border-color:transparent;}
+.abtn.d{background:rgba(192,57,43,.15);color:#f1948a;border-color:rgba(192,57,43,.3);}
+.abtn:active{opacity:.85;transform:scale(.99);}
+
+/* Knockout queue card */
+.kqcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:10px;overflow:hidden;}
+.kqhead{padding:10px 13px;background:rgba(240,201,58,.07);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.kqlabel{font-size:14px;font-weight:700;color:var(--gold);}
+.kqmeta{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;}
+.kqbody{padding:10px 13px;}
+.kmrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;color:rgba(255,255,255,.8);flex-wrap:wrap;}
+.kmrow:last-child{border-bottom:none;}
+.kmname{flex:1;font-weight:600;}
+.kmdate{font-size:11px;color:rgba(255,255,255,.4);}
+
+/* ── NO CONTENT ── */
+.nom{text-align:center;padding:3rem 1rem;}
+.nom .ico{font-size:44px;margin-bottom:11px;opacity:.55;}
+.nom p{color:rgba(255,255,255,.38);font-size:14px;line-height:1.5;}
+.nom small{color:rgba(255,255,255,.2);font-size:12px;margin-top:5px;display:block;}
+
+/* ── INFO BOX ── */
+.ibox{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:10px 13px;margin-bottom:11px;font-size:13px;color:var(--text2);line-height:1.55;border-left:3px solid var(--green);}
+.ibox strong{color:var(--text);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:calc(var(--nav)+var(--sb)+12px);left:50%;transform:translateX(-50%) translateY(20px);z-index:999;background:rgba(10,40,18,.95);color:var(--gold);padding:11px 21px;border-radius:999px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.4);border:1px solid rgba(240,201,58,.22);transition:all .3s cubic-bezier(.34,1.56,.64,1);opacity:0;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+input[type=number]{-moz-appearance:textfield;}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<!-- LOGIN -->
+<div id="ls">
+  <div class="lcard" style="position:relative;overflow:hidden;">
+  <!-- Dekoracje piłkarskie -->
+  <div style="position:absolute;top:-20px;right:-20px;font-size:60px;opacity:0.04;transform:rotate(20deg);pointer-events:none;">⚽</div>
+  <div style="position:absolute;bottom:-15px;left:-15px;font-size:50px;opacity:0.04;transform:rotate(-15deg);pointer-events:none;">⚽</div>
+  <div style="position:absolute;top:50%;right:-10px;font-size:40px;opacity:0.03;pointer-events:none;">🏆</div>
+    <div class="lhero">
+      <div class="lball" style="width:110px;height:110px;border-radius:16px;background:linear-gradient(135deg,#0a3d14,#1a7030);border:2px solid rgba(240,201,58,0.4);padding:4px;position:relative;overflow:hidden;">
+  <!-- Piłkarskie tło - linie murawy -->
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.04) 0,rgba(255,255,255,0.04) 1px,transparent 1px,transparent 18px);pointer-events:none;"></div>
+  <!-- Piłka w rogu -->
+  <div style="position:absolute;top:4px;right:5px;font-size:16px;opacity:0.7;">⚽</div>
+  <div style="position:absolute;bottom:4px;left:5px;font-size:13px;opacity:0.6;">🏆</div>
+  <!-- Wóz górniczy -->
+  <img src="/woz.png" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.5));"/>
+</div>
+      <div class="ltitle">LENA WILKÓW</div>
+      <div class="lsub">Mundial 2026 · typuj · rywalizuj · wygrywaj</div>
+    </div>
+    <div class="ltabs">
+      <button class="ltab on" onclick="ltab('login',this)">🔑 Zaloguj</button>
+      <button class="ltab" onclick="ltab('register',this)">📝 Rejestracja</button>
+      <button class="ltab" onclick="ltab('admin',this)">🛡 Admin</button>
+    </div>
+    <div id="fp-login" class="fp on">
+      <div class="fld"><label>Login</label><input type="text" id="li-u" placeholder="Twój login..." autocomplete="username" autocapitalize="none"></div>
+      <div class="fld"><label>Hasło</label><input type="password" id="li-p" placeholder="Hasło..." onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="lbtn" onclick="doLogin()">ZALOGUJ SIĘ</button>
+      <div id="li-msg" class="fmsg err"></div>
+    </div>
+    <div id="fp-register" class="fp">
+      <div class="fld"><label>Twoja nazwa (widoczna w rankingu)</label><input type="text" id="re-n" placeholder="Np. Krzysiek..." maxlength="25"></div>
+      <div class="fld"><label>Login</label><input type="text" id="re-u" placeholder="Np. krzysiek23..." maxlength="20" autocapitalize="none"></div>
+      <div class="fld"><label>Hasło (min. 4 znaki)</label><input type="password" id="re-p" placeholder="Wymyśl hasło..." onkeydown="if(event.key==='Enter')doRegister()"></div>
+      <button class="lbtn" onclick="doRegister()">UTWÓRZ KONTO</button>
+      <div id="re-msg" class="fmsg"></div>
+    </div>
+    <div id="fp-admin" class="fp">
+      <div class="fld"><label>Hasło administratora</label><input type="password" id="ad-p" placeholder="Hasło admina..." onkeydown="if(event.key==='Enter')doAdminLogin()"></div>
+      <button class="lbtn" onclick="doAdminLogin()">ZALOGUJ JAKO ADMIN</button>
+      <div id="ad-msg" class="fmsg err"></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="hdr">
+    <div style="display:flex;align-items:center;gap:8px;">
+  <div style="width:40px;height:30px;flex-shrink:0;background:rgba(255,255,255,0.05);border-radius:6px;border:1px solid rgba(240,201,58,0.2);overflow:hidden;display:flex;align-items:center;justify-content:center;">
+    <img src="/woz.png" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.4));"/>
+  </div>
+  <div>
+    <div class="hlogo">LENA WILKÓW<small>MUNDIAL 2026</small></div>
+  </div>
+</div>
+    <div class="upill"><span id="hUser">—</span></div>
+    <button class="xbtn" onclick="logout()">✕</button>
+  </div>
+  <div class="content" id="cnt">
+    <!-- TYPUJ -->
+    <div id="s-typuj" class="sec on">
+      <div id="qBanner"></div>
+      <div class="qnav" id="qNav"></div>
+      <!-- Przycisk Zasady -->
+      <button onclick="toggleZasady()" id="zasadyBtn" style="
+        display:flex;align-items:center;justify-content:space-between;
+        width:100%;padding:10px 14px;margin-bottom:8px;
+        background:rgba(255,255,255,0.06);
+        border:1px solid rgba(255,255,255,0.14);
+        border-radius:var(--r);cursor:pointer;
+        color:rgba(255,255,255,0.75);font-size:13px;font-weight:600;
+        font-family:'DM Sans',sans-serif;text-align:left;
+        transition:background 0.15s;">
+        <span>📋 Zasady punktacji</span>
+        <span id="zasadyArrow" style="font-size:11px;opacity:0.6;transition:transform 0.2s;">▼</span>
+      </button>
+      <div id="zasadyPanel" style="display:none;margin-bottom:10px;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+          padding:12px 14px;font-size:13px;color:var(--text2);line-height:1.7;border-left:3px solid var(--green);">
+          <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">Zasady punktacji</div>
+          <div>🎯 <strong>Dokładny wynik</strong> = <strong style="color:#1b5e20">3 punkty</strong></div>
+          <div>👍 <strong>Trafiony zwycięzca lub remis</strong> = <strong style="color:#e67e22">1 punkt</strong></div>
+          <div>❌ <strong>Pudło</strong> = <strong style="color:#c0392b">0 punktów</strong></div>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--text3);">
+            <div>🔒 Po zapisaniu typu <strong style="color:var(--text2)">nie można go zmienić</strong></div>
+            <div>⏱ Obstawianie zamyka się <strong style="color:var(--text2)">6 godzin przed pierwszym meczem</strong> kolejki</div>
+            <div>📅 Kolejki pucharowe (1/16, 1/8…) dodaje admin po poznaniu par</div>
+          </div>
+        </div>
+      </div>
+      <div id="matchList"></div>
+    </div>
+    <!-- RANKING -->
+    <div id="s-ranking" class="sec">
+      <div class="asub">🏆 KLASYFIKACJA</div>
+      <div id="rankList"></div>
+    </div>
+    <!-- WYNIKI -->
+    <div id="s-wyniki" class="sec">
+      <div class="frow" id="resFilters">
+        <button class="fbtn on" onclick="fres('all',this)">Wszystkie</button>
+        <button class="fbtn" onclick="fres('Faza grupowa',this)">Grupy</button>
+        <button class="fbtn" onclick="fres('1/16',this)">1/16</button>
+        <button class="fbtn" onclick="fres('1/8',this)">1/8</button>
+        <button class="fbtn" onclick="fres('Ćwierćfinał',this)">Ćwierćf.</button>
+        <button class="fbtn" onclick="fres('Półfinał',this)">Półfinał</button>
+        <button class="fbtn" onclick="fres('Finał',this)">Finał</button>
+      </div>
+      <div id="resList"></div>
+    </div>
+    <!-- ADMIN -->
+    <div id="s-admin" class="sec">
+      <div class="atab-row">
+        <button class="atab on" onclick="atab('wyniki',this)">📋 Wyniki</button>
+        <button class="atab" onclick="atab('kolejki',this)">⚙️ Kolejki</button>
+        <button class="atab" onclick="atab('gracze',this)">👥 Gracze</button>
+        <button class="atab" onclick="atab('ustawienia',this)">🔧 Ustaw.</button>
+      </div>
+      <!-- Wyniki -->
+      <div id="ap-wyniki" class="apanel on">
+        <div class="frow" id="aResFilters">
+          <button class="fbtn on" onclick="faRes('all',this)">Wszystkie</button>
+          <button class="fbtn" onclick="faRes('Faza grupowa',this)">Grupy</button>
+          <button class="fbtn" onclick="faRes('1/16',this)">1/16</button>
+          <button class="fbtn" onclick="faRes('1/8',this)">1/8</button>
+          <button class="fbtn" onclick="faRes('Ćwierćfinał',this)">Ćwierćf.</button>
+          <button class="fbtn" onclick="faRes('Półfinał',this)">Półfinał</button>
+          <button class="fbtn" onclick="faRes('Finał',this)">Finał</button>
+        </div>
+        <div id="aResList"></div>
+      </div>
+      <!-- Kolejki pucharowe -->
+      <div id="ap-kolejki" class="apanel">
+        <div class="asub">ISTNIEJĄCE KOLEJKI PUCHAROWE</div>
+        <div id="kqList"></div>
+        <div class="asub" style="margin-top:16px;">DODAJ NOWĄ KOLEJKĘ</div>
+        <div class="acard">
+          <div class="af"><label>Nazwa kolejki</label><input type="text" id="kq-label" placeholder="Np. 1/16 finału"></div>
+          <div class="af"><label>Opis (opcjonalny)</label><input type="text" id="kq-sub" placeholder="Np. Faza pucharowa – 8 meczów"></div>
+          <div class="af"><label>Deadline obstawiania (data i godzina, czas polski)</label><input type="datetime-local" id="kq-dl" style="color-scheme:dark;"></div>
+          <button class="abtn p" onclick="addKQ()">➕ Dodaj kolejkę</button>
+        </div>
+        <div class="asub" style="margin-top:16px;">DODAJ MECZ DO KOLEJKI</div>
+        <div class="acard">
+          <div class="af"><label>Wybierz kolejkę</label>
+            <select id="km-qid"><option value="">-- wybierz kolejkę --</option></select></div>
+          <div class="af"><label>Gospodarz</label><input type="text" id="km-home" placeholder="Np. Polska"></div>
+          <div class="af"><label>Gość</label><input type="text" id="km-away" placeholder="Np. Niemcy"></div>
+          <div class="af"><label>Data meczu</label><input type="date" id="km-date" style="color-scheme:dark;"></div>
+          <div class="af"><label>Godzina (czas polski)</label><input type="time" id="km-time"></div>
+          <div class="af"><label>Faza</label>
+            <select id="km-phase" style="color-scheme:dark;">
+              <option value="1/16">1/16 finału</option>
+              <option value="1/8">1/8 finału</option>
+              <option value="Ćwierćfinał">Ćwierćfinał</option>
+              <option value="Półfinał">Półfinał</option>
+              <option value="Finał">Finał</option>
+            </select></div>
+          <div class="af"><label>Nazwa meczu (opcjonalna)</label><input type="text" id="km-label" placeholder="Np. Mecz o 3. miejsce"></div>
+          <button class="abtn p" onclick="addKM()">➕ Dodaj mecz</button>
+        </div>
+      </div>
+      <!-- Gracze -->
+      <div id="ap-gracze" class="apanel">
+        <div class="asub">ZAREJESTROWANI GRACZE</div>
+        <div class="acard" id="playerList"></div>
+      </div>
+      <!-- Ustawienia -->
+      <div id="ap-ustawienia" class="apanel">
+        <div class="asub">ZMIEŃ HASŁO ADMINA</div>
+        <div class="acard">
+          <div class="af"><label>Nowe hasło (min. 4 znaki)</label><input type="password" id="newAdminPwd" placeholder="Nowe hasło..."></div>
+          <button class="abtn p" onclick="changeAdminPwd()">Ustaw nowe hasło</button>
+        </div>
+
+        <div class="asub" style="margin-top:16px;">DANGER ZONE</div>
+        <div class="acard">
+          <button class="abtn d" onclick="resetAll()">⚠️ Resetuj wszystkie typy i wyniki</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="bnav">
+    <button class="nb on" id="nb-typuj" onclick="goTab('typuj',this)"><span class="ni">⚽</span><span class="nl">Typuj</span></button>
+    <button class="nb" id="nb-wyniki" onclick="goTab('wyniki',this)"><span class="ni">📋</span><span class="nl">Wyniki</span></button>
+    <button class="nb" id="nb-ranking" onclick="goTab('ranking',this)"><span class="ni">🏆</span><span class="nl">Ranking</span></button>
+    <button class="nb hid" id="nb-admin" onclick="goTab('admin',this)"><span class="ni">🛡</span><span class="nl">Admin</span></button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// STAŁE KOLEJKI GRUPOWE (1-3)
+// ═══════════════════════════════════════════
+const GROUP_QUEUES = [
+  {
+    id:'q1', label:'Kolejka 1', sublabel:'Pierwsze mecze grup',
+    deadline: new Date('2026-06-11T13:00:00Z'),
+    matches:[
+      {id:'m1', home:'Meksyk', away:'RPA', date:'2026-06-11', time:'21:00', group:'A', phase:'Faza grupowa'},
+      {id:'m2', home:'Korea Płd.', away:'Czechy', date:'2026-06-12', time:'04:00', group:'A', phase:'Faza grupowa'},
+      {id:'m3', home:'Kanada', away:'Bośnia i Herc.', date:'2026-06-12', time:'21:00', group:'B', phase:'Faza grupowa'},
+      {id:'m4', home:'Katar', away:'Szwajcaria', date:'2026-06-13', time:'21:00', group:'B', phase:'Faza grupowa'},
+      {id:'m5', home:'Brazylia', away:'Maroko', date:'2026-06-14', time:'00:00', group:'C', phase:'Faza grupowa'},
+      {id:'m6', home:'Haiti', away:'Szkocja', date:'2026-06-14', time:'03:00', group:'C', phase:'Faza grupowa'},
+      {id:'m7', home:'USA', away:'Paragwaj', date:'2026-06-13', time:'03:00', group:'D', phase:'Faza grupowa'},
+      {id:'m8', home:'Australia', away:'Turcja', date:'2026-06-14', time:'06:00', group:'D', phase:'Faza grupowa'},
+      {id:'m9', home:'Niemcy', away:'Curaçao', date:'2026-06-14', time:'19:00', group:'E', phase:'Faza grupowa'},
+      {id:'m10', home:'Wyb. Kości Słon.', away:'Ekwador', date:'2026-06-15', time:'01:00', group:'E', phase:'Faza grupowa'},
+      {id:'m11', home:'Holandia', away:'Japonia', date:'2026-06-14', time:'22:00', group:'F', phase:'Faza grupowa'},
+      {id:'m12', home:'Szwecja', away:'Tunezja', date:'2026-06-15', time:'04:00', group:'F', phase:'Faza grupowa'},
+      {id:'m13', home:'Belgia', away:'Egipt', date:'2026-06-15', time:'21:00', group:'G', phase:'Faza grupowa'},
+      {id:'m14', home:'Iran', away:'Nowa Zelandia', date:'2026-06-16', time:'03:00', group:'G', phase:'Faza grupowa'},
+      {id:'m15', home:'Hiszpania', away:'Rep. Ziel. Przylądka', date:'2026-06-15', time:'18:00', group:'H', phase:'Faza grupowa'},
+      {id:'m16', home:'Arabia Saud.', away:'Urugwaj', date:'2026-06-16', time:'00:00', group:'H', phase:'Faza grupowa'},
+      {id:'m17', home:'Francja', away:'Senegal', date:'2026-06-16', time:'21:00', group:'I', phase:'Faza grupowa'},
+      {id:'m18', home:'Irak', away:'Norwegia', date:'2026-06-17', time:'00:00', group:'I', phase:'Faza grupowa'},
+      {id:'m19', home:'Argentyna', away:'Algieria', date:'2026-06-17', time:'03:00', group:'J', phase:'Faza grupowa'},
+      {id:'m20', home:'Austria', away:'Jordania', date:'2026-06-17', time:'06:00', group:'J', phase:'Faza grupowa'},
+      {id:'m21', home:'Portugalia', away:'DR Konga', date:'2026-06-17', time:'19:00', group:'K', phase:'Faza grupowa'},
+      {id:'m22', home:'Uzbekistan', away:'Kolumbia', date:'2026-06-18', time:'04:00', group:'K', phase:'Faza grupowa'},
+      {id:'m23', home:'Anglia', away:'Chorwacja', date:'2026-06-17', time:'22:00', group:'L', phase:'Faza grupowa'},
+      {id:'m24', home:'Ghana', away:'Panama', date:'2026-06-18', time:'01:00', group:'L', phase:'Faza grupowa'},
+    ]
+  },
+  {
+    id:'q2', label:'Kolejka 2', sublabel:'Drugie mecze grup',
+    deadline: new Date('2026-06-18T10:00:00Z'),
+    matches:[
+      {id:'m25', home:'Czechy', away:'RPA', date:'2026-06-18', time:'18:00', group:'A', phase:'Faza grupowa'},
+      {id:'m26', home:'Meksyk', away:'Korea Płd.', date:'2026-06-19', time:'03:00', group:'A', phase:'Faza grupowa'},
+      {id:'m27', home:'Szwajcaria', away:'Bośnia i Herc.', date:'2026-06-18', time:'21:00', group:'B', phase:'Faza grupowa'},
+      {id:'m28', home:'Kanada', away:'Katar', date:'2026-06-19', time:'00:00', group:'B', phase:'Faza grupowa'},
+      {id:'m29', home:'Szkocja', away:'Maroko', date:'2026-06-19', time:'23:30', group:'C', phase:'Faza grupowa'},
+      {id:'m30', home:'Brazylia', away:'Haiti', date:'2026-06-20', time:'02:00', group:'C', phase:'Faza grupowa'},
+      {id:'m31', home:'USA', away:'Australia', date:'2026-06-19', time:'21:00', group:'D', phase:'Faza grupowa'},
+      {id:'m32', home:'Turcja', away:'Paragwaj', date:'2026-06-20', time:'05:00', group:'D', phase:'Faza grupowa'},
+      {id:'m33', home:'Niemcy', away:'Wyb. Kości Słon.', date:'2026-06-20', time:'22:00', group:'E', phase:'Faza grupowa'},
+      {id:'m34', home:'Ekwador', away:'Curaçao', date:'2026-06-21', time:'02:00', group:'E', phase:'Faza grupowa'},
+      {id:'m35', home:'Holandia', away:'Szwecja', date:'2026-06-20', time:'19:00', group:'F', phase:'Faza grupowa'},
+      {id:'m36', home:'Tunezja', away:'Japonia', date:'2026-06-21', time:'00:00', group:'F', phase:'Faza grupowa'},
+      {id:'m37', home:'Belgia', away:'Iran', date:'2026-06-21', time:'21:00', group:'G', phase:'Faza grupowa'},
+      {id:'m38', home:'Nowa Zelandia', away:'Egipt', date:'2026-06-22', time:'16:00', group:'G', phase:'Faza grupowa'},
+      {id:'m39', home:'Urugwaj', away:'Rep. Ziel. Przylądka', date:'2026-06-21', time:'18:00', group:'H', phase:'Faza grupowa'},
+      {id:'m40', home:'Hiszpania', away:'Arabia Saud.', date:'2026-06-21', time:'18:00', group:'H', phase:'Faza grupowa'},
+      {id:'m41', home:'Francja', away:'Irak', date:'2026-06-22', time:'23:00', group:'I', phase:'Faza grupowa'},
+      {id:'m42', home:'Norwegia', away:'Senegal', date:'2026-06-23', time:'02:00', group:'I', phase:'Faza grupowa'},
+      {id:'m43', home:'Argentyna', away:'Austria', date:'2026-06-22', time:'20:00', group:'J', phase:'Faza grupowa'},
+      {id:'m44', home:'Jordania', away:'Algieria', date:'2026-06-23', time:'05:00', group:'J', phase:'Faza grupowa'},
+      {id:'m45', home:'Portugalia', away:'Uzbekistan', date:'2026-06-23', time:'19:00', group:'K', phase:'Faza grupowa'},
+      {id:'m46', home:'Kolumbia', away:'DR Konga', date:'2026-06-24', time:'04:00', group:'K', phase:'Faza grupowa'},
+      {id:'m47', home:'Anglia', away:'Ghana', date:'2026-06-23', time:'22:00', group:'L', phase:'Faza grupowa'},
+      {id:'m48', home:'Panama', away:'Chorwacja', date:'2026-06-24', time:'01:00', group:'L', phase:'Faza grupowa'},
+    ]
+  },
+  {
+    id:'q3', label:'Kolejka 3', sublabel:'Trzecie mecze grup (równolegle)',
+    deadline: new Date('2026-06-23T16:00:00Z'),
+    matches:[
+      {id:'m49', home:'RPA', away:'Korea Płd.', date:'2026-06-24', time:'03:00', group:'A', phase:'Faza grupowa'},
+      {id:'m50', home:'Czechy', away:'Meksyk', date:'2026-06-24', time:'03:00', group:'A', phase:'Faza grupowa'},
+      {id:'m51', home:'Bośnia i Herc.', away:'Katar', date:'2026-06-24', time:'21:00', group:'B', phase:'Faza grupowa'},
+      {id:'m52', home:'Szwajcaria', away:'Kanada', date:'2026-06-24', time:'21:00', group:'B', phase:'Faza grupowa'},
+      {id:'m53', home:'Maroko', away:'Haiti', date:'2026-06-25', time:'00:00', group:'C', phase:'Faza grupowa'},
+      {id:'m54', home:'Szkocja', away:'Brazylia', date:'2026-06-25', time:'00:00', group:'C', phase:'Faza grupowa'},
+      {id:'m55', home:'Paragwaj', away:'Australia', date:'2026-06-25', time:'03:00', group:'D', phase:'Faza grupowa'},
+      {id:'m56', home:'Turcja', away:'USA', date:'2026-06-25', time:'03:00', group:'D', phase:'Faza grupowa'},
+      {id:'m57', home:'Curaçao', away:'Wyb. Kości Słon.', date:'2026-06-25', time:'21:00', group:'E', phase:'Faza grupowa'},
+      {id:'m58', home:'Ekwador', away:'Niemcy', date:'2026-06-25', time:'21:00', group:'E', phase:'Faza grupowa'},
+      {id:'m59', home:'Japonia', away:'Szwecja', date:'2026-06-25', time:'18:00', group:'F', phase:'Faza grupowa'},
+      {id:'m60', home:'Tunezja', away:'Holandia', date:'2026-06-25', time:'18:00', group:'F', phase:'Faza grupowa'},
+      {id:'m61', home:'Egipt', away:'Iran', date:'2026-06-26', time:'21:00', group:'G', phase:'Faza grupowa'},
+      {id:'m62', home:'Nowa Zelandia', away:'Belgia', date:'2026-06-26', time:'21:00', group:'G', phase:'Faza grupowa'},
+      {id:'m63', home:'Rep. Ziel. Przylądka', away:'Arabia Saud.', date:'2026-06-26', time:'18:00', group:'H', phase:'Faza grupowa'},
+      {id:'m64', home:'Urugwaj', away:'Hiszpania', date:'2026-06-26', time:'18:00', group:'H', phase:'Faza grupowa'},
+      {id:'m65', home:'Senegal', away:'Irak', date:'2026-06-27', time:'21:00', group:'I', phase:'Faza grupowa'},
+      {id:'m66', home:'Norwegia', away:'Francja', date:'2026-06-27', time:'21:00', group:'I', phase:'Faza grupowa'},
+      {id:'m67', home:'Algieria', away:'Austria', date:'2026-06-27', time:'18:00', group:'J', phase:'Faza grupowa'},
+      {id:'m68', home:'Jordania', away:'Argentyna', date:'2026-06-27', time:'18:00', group:'J', phase:'Faza grupowa'},
+      {id:'m69', home:'DR Konga', away:'Uzbekistan', date:'2026-06-27', time:'03:00', group:'K', phase:'Faza grupowa'},
+      {id:'m70', home:'Kolumbia', away:'Portugalia', date:'2026-06-27', time:'03:00', group:'K', phase:'Faza grupowa'},
+      {id:'m71', home:'Chorwacja', away:'Ghana', date:'2026-06-28', time:'00:00', group:'L', phase:'Faza grupowa'},
+      {id:'m72', home:'Panama', away:'Anglia', date:'2026-06-28', time:'00:00', group:'L', phase:'Faza grupowa'},
+    ]
+  },
+];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let me = null, isAdmin = false, adminPass = '';
+let S = { users:{}, picks:{}, results:{}, knockoutQueues:[] };
+let allQueues = [];   // GROUP_QUEUES + knockoutQueues z bazy
+let activeQ = null;
+let resPhase = 'all', aResPhase = 'all';
+
+// ═══════════════════════════════════════════
+// API
+// ═══════════════════════════════════════════
+async function api(path, method='GET', body=null) {
+  try {
+    const r = await fetch(path, {method, headers:{'Content-Type':'application/json'}, body: body?JSON.stringify(body):undefined});
+    return r.json();
+  } catch(e) { return {ok:false, error:'Brak połączenia'}; }
+}
+async function loadState() {
+  const d = await api('/api/state');
+  if(d.users) S = d;
+  // Połącz kolejki grupowe z pucharowymi z bazy
+  const kq = (S.knockoutQueues||[]).map(q => ({
+    ...q,
+    deadline: new Date(q.deadline),
+    isKnockout: true
+  }));
+  allQueues = [...GROUP_QUEUES, ...kq];
+}
+
+// ═══════════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════════
+function ltab(n, btn) {
+  document.querySelectorAll('.ltab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.fp').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('fp-'+n).classList.add('on');
+}
+function fmsg(id, txt, ok=false) {
+  const el=document.getElementById(id);
+  el.textContent=txt; el.className='fmsg '+(ok?'ok':'err'); el.style.display='block';
+}
+async function doLogin() {
+  const u=document.getElementById('li-u').value.trim(), p=document.getElementById('li-p').value;
+  if(!u||!p){fmsg('li-msg','Podaj login i hasło');return;}
+  const r=await api('/api/login','POST',{username:u,password:p});
+  if(r.ok){me={username:u,password:p,displayName:r.displayName};isAdmin=false;enterApp();}
+  else fmsg('li-msg',r.error||'Błąd');
+}
+async function doRegister() {
+  const n=document.getElementById('re-n').value.trim(), u=document.getElementById('re-u').value.trim(), p=document.getElementById('re-p').value;
+  if(!n||!u||!p){fmsg('re-msg','Wypełnij wszystkie pola');return;}
+  const r=await api('/api/register','POST',{username:u,password:p,displayName:n});
+  if(r.ok){fmsg('re-msg','✅ Konto utworzone! Zaloguj się.',true);['re-n','re-u','re-p'].forEach(id=>document.getElementById(id).value='');setTimeout(()=>ltab('login',document.querySelector('.ltab')),1500);}
+  else fmsg('re-msg',r.error||'Błąd');
+}
+async function doAdminLogin() {
+  const p=document.getElementById('ad-p').value;
+  const r=await api('/api/admin/login','POST',{password:p});
+  if(r.ok){isAdmin=true;adminPass=p;me={username:'__admin__',password:p,displayName:'Administrator'};enterApp();}
+  else fmsg('ad-msg',r.error||'Złe hasło');
+}
+
+// ═══════════════════════════════════════════
+// ENTER / EXIT
+// ═══════════════════════════════════════════
+async function enterApp() {
+  await loadState();
+  document.getElementById('ls').style.display='none';
+  document.getElementById('app').classList.add('on');
+  document.getElementById('hUser').textContent=me.displayName;
+  document.getElementById('nb-admin').classList.toggle('hid',!isAdmin);
+  activeQ = getCurrentQ().id;
+  renderTypuj();
+  renderRanking();
+  renderWyniki();
+  if(isAdmin){renderAWyniki();renderKQ();renderPlayers();}
+  setInterval(renderBanner,1000);
+  setInterval(async()=>{
+    if(!me)return;
+    const prev=JSON.stringify(S.results);
+    await loadState();
+    if(JSON.stringify(S.results)!==prev){renderMatches();renderRanking();}
+  },2*60*1000);
+}
+function logout(){
+  me=null;isAdmin=false;adminPass='';
+  document.getElementById('app').classList.remove('on');
+  document.getElementById('ls').style.display='flex';
+  document.getElementById('li-p').value='';document.getElementById('ad-p').value='';
+  document.getElementById('li-msg').style.display='none';document.getElementById('ad-msg').style.display='none';
+  goTab('typuj',document.getElementById('nb-typuj'));
+}
+
+// ═══════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════
+function goTab(name,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+name).classList.add('on');
+  btn.classList.add('on');
+  document.getElementById('cnt').scrollTop=0;
+  if(name==='ranking')renderRanking();
+  if(name==='wyniki')renderWyniki();
+  if(name==='admin'&&isAdmin){renderAWyniki();renderKQ();renderPlayers();}
+}
+function atab(name,btn){
+  document.querySelectorAll('.atab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.apanel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('ap-'+name).classList.add('on');
+  if(name==='kolejki')renderKQ();
+  if(name==='gracze')renderPlayers();
+}
+
+// ═══════════════════════════════════════════
+// KOLEJKI helpers
+// ═══════════════════════════════════════════
+function getCurrentQ(){
+  const n=new Date();
+  return allQueues.find(q=>n<q.deadline) || allQueues[allQueues.length-1] || GROUP_QUEUES[0];
+}
+function qLocked(q){ return new Date()>q.deadline; }
+function fmtDeadline(q){
+  return q.deadline.toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Warsaw'});
+}
+function timeLeft(q){
+  const d=q.deadline-new Date(); if(d<=0)return null;
+  const h=Math.floor(d/3600000),m=Math.floor((d%3600000)/60000),s=Math.floor((d%60000)/1000);
+  if(h>48)return `${Math.floor(h/24)}d ${h%24}h`;
+  if(h>0)return `${h}h ${m}m ${s}s`;
+  return `${m}m ${s}s`;
+}
+
+// ═══════════════════════════════════════════
+// TYPUJ
+// ═══════════════════════════════════════════
+function renderTypuj(){renderQNav();renderBanner();renderMatches();}
+function renderQNav(){
+  const el=document.getElementById('qNav'), n=new Date();
+  el.innerHTML=allQueues.map(q=>{
+    const open=n<q.deadline, on=q.id===activeQ;
+    let cls=on?'on':!open?'done':'';
+    return `<button class="qnavbtn ${cls}" onclick="selQ('${q.id}')">${q.label}${!open?' ✓':''}</button>`;
+  }).join('');
+}
+function selQ(qid){
+  activeQ=qid; renderQNav(); renderBanner(); renderMatches();
+}
+function renderBanner(){
+  const q=allQueues.find(q=>q.id===activeQ); if(!q)return;
+  const locked=qLocked(q), el=document.getElementById('qBanner'), rem=timeLeft(q);
+  if(locked){
+    el.className='qbanner locked';
+    el.innerHTML=`<div class="qbrow"><div class="qdot r"></div><div class="qbtitle r">🔒 ${q.label} – zamknięte</div></div>
+    <div class="qbsub r">${q.sublabel||''} · Deadline: ${fmtDeadline(q)}</div>`;
+  }else{
+    el.className='qbanner open';
+    el.innerHTML=`<div class="qbrow"><div class="qdot g"></div><div class="qbtitle g">🟢 ${q.label} – obstawianie otwarte</div></div>
+    <div class="qbsub g">${q.sublabel||''} · Deadline: ${fmtDeadline(q)}</div>
+    <div class="countdown">⏱ ${rem}</div>`;
+  }
+}
+function renderMatches(){
+  const q=allQueues.find(q=>q.id===activeQ);
+  const el=document.getElementById('matchList');
+  if(!q){el.innerHTML='';return;}
+  const locked=qLocked(q), picks=(S.picks||{})[me?.username]||{}, results=S.results||{};
+  if(!q.matches?.length){
+    el.innerHTML=`<div class="nom"><div class="ico">📋</div><p>Brak meczów w tej kolejce.</p><small>Admin doda pary po poznaniu wyników fazy grupowej.</small></div>`;
+    return;
+  }
+  let html='';
+  q.matches.forEach(m=>{
+    const pick=picks[m.id], hasPick=pick!==undefined, result=results[m.id];
+    const canType=!locked&&!hasPick;
+    const isFinal=m.phase==='Finał';
+    const name=m.label||(m.home!=='?'?`${m.home} – ${m.away}`:m.label||'Mecz do ustalenia');
+    let ptsHtml='';
+    if(hasPick&&result!==undefined){
+      const p=calcPts(pick,result);
+      ptsHtml=`<span class="badge ${p===3?'p3':p===1?'p1':'p0'}">${p===3?'🎯 3 pkt':p===1?'👍 1 pkt':'❌ 0 pkt'}</span>`;
+    }
+    const dateStr=m.date?m.date.slice(5).replace('-','.'):'';
+    html+=`<div class="mc${isFinal?' fin':''}${locked&&!hasPick?' lck':''}">
+      <div class="mch">
+        <span class="mchd">📅 ${dateStr}${m.time?' · ⏰ '+m.time:''}${m.group?' · Gr.'+m.group:''}</span>
+        ${m.phase&&m.phase!=='Faza grupowa'?`<span class="ptag">${m.phase}</span>`:''}
+      </div>
+      <div class="mcb">
+        <div class="trow">
+          <div class="team">${m.home}</div>
+          <div class="sbox">
+            ${hasPick
+              ?`<div class="lscore">${pick.h}<span style="margin:0 3px;color:var(--text3)">:</span>${pick.a}</div>`
+              :canType
+                ?`<input class="si" type="number" min="0" max="20" id="h-${m.id}" placeholder="0" inputmode="numeric">
+                  <span class="ssep">:</span>
+                  <input class="si" type="number" min="0" max="20" id="a-${m.id}" placeholder="0" inputmode="numeric">`
+                :`<div class="lscore" style="opacity:.35;font-size:18px">–:–</div>`
+            }
+          </div>
+          <div class="team r">${m.away}</div>
+        </div>
+      </div>
+      <div class="mcf">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+          ${result!==undefined?`<span class="badge res">Wynik: ${result.h}:${result.a}</span>`:''}
+          ${ptsHtml}
+          ${hasPick?`<span class="badge sv">✓ Twój typ: ${pick.h}:${pick.a}</span>`:''}
+          ${locked&&!hasPick?`<span class="lmsg">🔒 Za późno</span>`:''}
+        </div>
+        ${canType?`<button class="sbtn" onclick="savePick('${m.id}')">ZAPISZ</button>`:''}
+      </div>
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+async function savePick(mid){
+  const q=allQueues.find(q=>q.matches?.some(m=>m.id===mid));
+  if(q&&qLocked(q)){toast('🔒 Obstawianie tej kolejki jest zamknięte!');return;}
+  const h=document.getElementById('h-'+mid),a=document.getElementById('a-'+mid);
+  if(!h||h.value===''||a.value===''){toast('❌ Wpisz wynik dla obu drużyn!');return;}
+  if(!confirm(`Zapisać typ ${h.value}:${a.value}?\n⚠️ Nie będzie można zmienić!`))return;
+  const r=await api('/api/pick','POST',{username:me.username,password:me.password,matchId:mid,h:+h.value,a:+a.value});
+  if(r.ok){toast('✅ Typ zapisany!');await loadState();renderMatches();renderRanking();}
+  else toast('❌ '+r.error);
+}
+
+// ═══════════════════════════════════════════
+// PUNKTY
+// ═══════════════════════════════════════════
+function calcPts(pick,res){
+  if(pick.h===res.h&&pick.a===res.a)return 3;
+  const pw=pick.h>pick.a?1:pick.h<pick.a?-1:0, rw=res.h>res.a?1:res.h<res.a?-1:0;
+  return pw===rw?1:0;
+}
+function calcStats(u){
+  let p=0,ex=0,pa=0,wr=0;
+  const picks=(S.picks||{})[u]||{};
+  Object.keys(S.results||{}).forEach(mid=>{
+    const pick=picks[mid],res=S.results[mid];
+    if(pick!==undefined&&res!==undefined){const v=calcPts(pick,res);p+=v;if(v===3)ex++;else if(v===1)pa++;else wr++;}
+  });
+  return{p,ex,pa,wr};
+}
+
+// ═══════════════════════════════════════════
+// RANKING
+// ═══════════════════════════════════════════
+function renderRanking(){
+  const el=document.getElementById('rankList');
+  const rows=Object.entries(S.users||{}).map(([u,v])=>({u,name:v.displayName,...calcStats(u)}));
+  rows.sort((a,b)=>b.p-a.p||b.ex-a.ex||b.pa-a.pa);
+  if(!rows.length){el.innerHTML='<div class="nom"><p>Nikt się jeszcze nie zarejestrował.</p></div>';return;}
+  el.innerHTML=rows.map((r,i)=>{
+    const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':`<span style="font-size:14px;font-weight:700">${i+1}</span>`;
+    const isMe=me&&r.u===me.username;
+    return `<div class="rc${isMe?' me':''}">
+      <div class="rpos">${medal}</div>
+      <div class="rinfo"><div class="rname">${r.name}${isMe?` <span style="font-size:11px;color:#2ecc71">(Ty)</span>`:''}</div>
+      <div class="rsub">🎯 ${r.ex} · 👍 ${r.pa} · ❌ ${r.wr}</div></div>
+      <div class="rpts"><div class="pnum">${r.p}</div><div class="plbl">pkt</div></div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+// WYNIKI (publiczne)
+// ═══════════════════════════════════════════
+const ALL_MATCHES_PUBLIC = () => {
+  const gm = GROUP_QUEUES.flatMap(q=>q.matches);
+  const km = (S.knockoutQueues||[]).flatMap(q=>q.matches.map(m=>({...m,phase:m.phase||'Faza pucharowa'})));
+  return [...gm,...km];
+};
+function fres(phase,btn){resPhase=phase;document.querySelectorAll('#resFilters .fbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderWyniki();}
+function renderWyniki(){
+  const el=document.getElementById('resList');
+  const all=ALL_MATCHES_PUBLIC();
+  const filtered=resPhase==='all'?all:all.filter(m=>m.phase===resPhase);
+  let html='',lp='';
+  filtered.forEach(m=>{
+    if(m.phase!==lp){html+=`<div class="phdr">⚽ ${m.phase}</div>`;lp=m.phase;}
+    const res=S.results[m.id];
+    const name=m.label||(m.home!=='?'?`${m.home} – ${m.away}`:'Mecz do ustalenia');
+    html+=`<div class="resc">
+      <div class="resch"><span>📅 ${m.date?.slice(5).replace('-','.')||'?'} · ${m.time||'?'}</span>
+        ${res?`<span style="font-size:11px;color:#1b5e20;font-weight:700;">${res.source==='api'?'🤖':'✓'} ${res.h}:${res.a}</span>`:''}
+      </div>
+      <div class="rescb"><div style="flex:1"><div class="resname">${name}</div>
+        ${res?`<div style="font-size:11px;color:var(--text3)">Wynik: ${res.h}:${res.a}</div>`:'<div style="font-size:11px;color:var(--text3)">Wynik nieznany</div>'}
+      </div></div>
+    </div>`;
+  });
+  if(!html)html='<div class="nom"><p>Brak meczów w tej kategorii.</p></div>';
+  el.innerHTML=html;
+}
+
+// ═══════════════════════════════════════════
+// ADMIN – WYNIKI
+// ═══════════════════════════════════════════
+function faRes(phase,btn){aResPhase=phase;document.querySelectorAll('#aResFilters .fbtn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderAWyniki();}
+function renderAWyniki(){
+  const el=document.getElementById('aResList');
+  const all=ALL_MATCHES_PUBLIC();
+  const filtered=aResPhase==='all'?all:all.filter(m=>m.phase===aResPhase);
+  let html='',lp='';
+  filtered.forEach(m=>{
+    if(m.phase!==lp){html+=`<div class="phdr">⚽ ${m.phase}</div>`;lp=m.phase;}
+    const res=S.results[m.id];
+    const name=m.label||(m.home!=='?'?`${m.home} – ${m.away}`:'Mecz do ustalenia');
+    html+=`<div class="resc">
+      <div class="resch"><span>📅 ${m.date?.slice(5).replace('-','.')||'?'} · ${m.time||'?'}</span>
+        ${res?`<span style="font-size:11px;color:#1b5e20">${res.source==='api'?'🤖 Auto':'✓ Ręczny'}</span>`:''}
+      </div>
+      <div class="rescb">
+        <div style="flex:1"><div class="resname">${name}</div></div>
+        ${res!==undefined
+          ?`<div style="display:flex;align-items:center;gap:5px">
+              <div class="lscore" style="font-size:18px;padding:4px 10px">${res.h}<span style="margin:0 3px;color:var(--text3)">:</span>${res.a}</div>
+              <button onclick="delRes('${m.id}')" style="padding:4px 8px;font-size:11px;border:1px solid rgba(192,57,43,.4);background:rgba(192,57,43,.1);color:#f1948a;border-radius:7px;cursor:pointer;font-weight:700">Usuń</button>
+            </div>`
+          :`<div style="display:flex;align-items:center;gap:4px">
+              <input class="si" type="number" min="0" max="20" id="rh-${m.id}" placeholder="0" inputmode="numeric" style="width:38px;height:36px;font-size:16px">
+              <span class="ssep" style="font-size:16px">:</span>
+              <input class="si" type="number" min="0" max="20" id="ra-${m.id}" placeholder="0" inputmode="numeric" style="width:38px;height:36px;font-size:16px">
+              <button onclick="saveRes('${m.id}')" style="padding:5px 10px;font-size:11px;background:linear-gradient(135deg,#1a7030,#20903c);color:var(--gold);border:none;border-radius:7px;cursor:pointer;font-weight:700">OK</button>
+            </div>`
+        }
+      </div>
+    </div>`;
+  });
+  if(!html)html='<div class="nom"><p>Brak meczów.</p></div>';
+  el.innerHTML=html;
+}
+async function saveRes(mid){
+  const h=document.getElementById('rh-'+mid),a=document.getElementById('ra-'+mid);
+  if(!h||h.value===''||a.value===''){toast('❌ Wpisz wynik!');return;}
+  const r=await api('/api/result','POST',{adminPass,matchId:mid,h:+h.value,a:+a.value});
+  if(r.ok){toast('✅ Wynik zapisany!');await loadState();renderAWyniki();renderWyniki();renderRanking();renderMatches();}
+  else toast('❌ '+r.error);
+}
+async function delRes(mid){
+  if(!confirm('Usunąć wynik?'))return;
+  const r=await api('/api/result','DELETE',{adminPass,matchId:mid});
+  if(r.ok){toast('🗑 Usunięto');await loadState();renderAWyniki();renderWyniki();renderRanking();renderMatches();}
+  else toast('❌ '+r.error);
+}
+
+// ═══════════════════════════════════════════
+// ADMIN – KNOCKOUT QUEUES
+// ═══════════════════════════════════════════
+function renderKQ(){
+  const kqs=S.knockoutQueues||[];
+  // Kolejki z bazy
+  const listEl=document.getElementById('kqList');
+  if(!kqs.length){
+    listEl.innerHTML=`<div class="nom" style="padding:1.5rem 0"><p>Brak kolejek pucharowych.<br>Dodaj pierwszą poniżej.</p></div>`;
+  }else{
+    listEl.innerHTML=kqs.map(q=>{
+      const dl=new Date(q.deadline);
+      const dlStr=dl.toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Warsaw'});
+      const locked=new Date()>dl;
+      return `<div class="kqcard">
+        <div class="kqhead">
+          <div>
+            <div class="kqlabel">${q.label} ${locked?'🔒':''}</div>
+            <div class="kqmeta">Deadline: ${dlStr} · ${q.matches?.length||0} meczów</div>
+          </div>
+          <button onclick="delKQ('${q.id}')" class="dbtn">🗑</button>
+        </div>
+        <div class="kqbody">
+          ${(q.matches||[]).length?q.matches.map(m=>`
+            <div class="kmrow">
+              <div class="kmname">${m.label||(m.home!=='?'?`${m.home} – ${m.away}`:'?')}</div>
+              <div class="kmdate">${m.date?.slice(5).replace('-','.')||''} ${m.time||''}</div>
+              <button onclick="delKM('${m.id}')" style="padding:3px 7px;font-size:10px;border:1px solid rgba(192,57,43,.4);background:rgba(192,57,43,.1);color:#f1948a;border-radius:6px;cursor:pointer;flex-shrink:0">Usuń</button>
+            </div>`).join('')
+            :`<div style="font-size:12px;color:rgba(255,255,255,.3);padding:4px 0">Brak meczów – dodaj poniżej</div>`}
+        </div>
+      </div>`;
+    }).join('');
+  }
+  // Wypełnij select kolejek w formularzu
+  const sel=document.getElementById('km-qid');
+  sel.innerHTML='<option value="">-- wybierz kolejkę --</option>'+kqs.map(q=>`<option value="${q.id}">${q.label}</option>`).join('');
+}
+
+async function addKQ(){
+  const label=document.getElementById('kq-label').value.trim();
+  const sub=document.getElementById('kq-sub').value.trim();
+  const dlRaw=document.getElementById('kq-dl').value;
+  if(!label||!dlRaw){toast('❌ Podaj nazwę i deadline!');return;}
+  // datetime-local jest w lokalnym czasie – traktujemy jako czas polski (Europe/Warsaw)
+  const dl=new Date(dlRaw); // przeglądarka zwraca UTC
+  const id='kq_'+Date.now();
+  const r=await api('/api/admin/knockout-queue','POST',{adminPass,id,label,sublabel:sub,deadline:dl.toISOString()});
+  if(r.ok){
+    toast('✅ Kolejka dodana!');
+    document.getElementById('kq-label').value='';
+    document.getElementById('kq-sub').value='';
+    document.getElementById('kq-dl').value='';
+    await loadState();renderKQ();renderQNav();
+  }else toast('❌ '+r.error);
+}
+
+async function delKQ(id){
+  if(!confirm('Usunąć całą kolejkę i wszystkie jej mecze?'))return;
+  const r=await api('/api/admin/knockout-queue','DELETE',{adminPass,id});
+  if(r.ok){toast('🗑 Kolejka usunięta');await loadState();renderKQ();renderQNav();renderMatches();}
+  else toast('❌ '+r.error);
+}
+
+async function addKM(){
+  const queueId=document.getElementById('km-qid').value;
+  const home=document.getElementById('km-home').value.trim();
+  const away=document.getElementById('km-away').value.trim();
+  const date=document.getElementById('km-date').value;
+  const time=document.getElementById('km-time').value;
+  const phase=document.getElementById('km-phase').value;
+  const label=document.getElementById('km-label').value.trim();
+  if(!queueId){toast('❌ Wybierz kolejkę!');return;}
+  if(!home||!away){toast('❌ Podaj obie drużyny!');return;}
+  const id='km_'+Date.now();
+  const r=await api('/api/admin/knockout-match','POST',{adminPass,id,queueId,home,away,date,time,phase,label});
+  if(r.ok){
+    toast('✅ Mecz dodany!');
+    ['km-home','km-away','km-date','km-time','km-label'].forEach(i=>document.getElementById(i).value='');
+    await loadState();renderKQ();renderMatches();renderAWyniki();renderWyniki();
+  }else toast('❌ '+r.error);
+}
+
+async function delKM(id){
+  const r=await api('/api/admin/knockout-match','DELETE',{adminPass,id});
+  if(r.ok){toast('🗑 Mecz usunięty');await loadState();renderKQ();renderMatches();renderAWyniki();renderWyniki();}
+  else toast('❌ '+r.error);
+}
+
+// ═══════════════════════════════════════════
+// ADMIN – GRACZE / USTAWIENIA
+// ═══════════════════════════════════════════
+function renderPlayers(){
+  const el=document.getElementById('playerList');
+  const users=Object.entries(S.users||{});
+  if(!users.length){el.innerHTML='<div style="color:rgba(255,255,255,.3);padding:10px;font-size:13px;text-align:center">Brak graczy</div>';return;}
+  el.innerHTML=users.map(([u,v])=>{
+    const st=calcStats(u),pc=Object.keys((S.picks||{})[u]||{}).length;
+    return `<div class="prow">
+      <div class="pinfo"><div class="pname">${v.displayName}</div><div class="pmeta">@${u} · ${st.p} pkt · ${pc} typów</div></div>
+      <button class="dbtn" onclick="delPlayer('${u}','${v.displayName}')">🗑</button>
+    </div>`;
+  }).join('');
+}
+async function delPlayer(u,name){
+  if(!confirm(`Usunąć "${name}"?`))return;
+  const r=await api('/api/admin/user','DELETE',{adminPass,username:u});
+  if(r.ok){toast('🗑 Usunięto');await loadState();renderPlayers();renderRanking();}
+  else toast('❌ '+r.error);
+}
+async function changeAdminPwd(){
+  const np=document.getElementById('newAdminPwd').value.trim();
+  if(!np){toast('❌ Wpisz hasło!');return;}
+  const r=await api('/api/admin/password','PUT',{adminPass,newPass:np});
+  if(r.ok){adminPass=np;toast('✅ Hasło zmienione!');document.getElementById('newAdminPwd').value='';}
+  else toast('❌ '+r.error);
+}
+
+async function resetAll(){
+  if(!confirm('UWAGA! Usunąć WSZYSTKIE typy i wyniki?'))return;
+  if(!confirm('Na pewno? Nie można cofnąć!'))return;
+  const r=await api('/api/admin/reset','POST',{adminPass});
+  if(r.ok){toast('🔄 Zresetowano');await loadState();renderTypuj();renderRanking();renderWyniki();renderAWyniki();renderPlayers();}
+  else toast('❌ '+r.error);
+}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+let tT;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+// ── ZASADY TOGGLE ──
+function toggleZasady(){
+  const panel=document.getElementById('zasadyPanel');
+  const arrow=document.getElementById('zasadyArrow');
+  const btn=document.getElementById('zasadyBtn');
+  const open=panel.style.display==='none';
+  panel.style.display=open?'block':'none';
+  arrow.style.transform=open?'rotate(180deg)':'rotate(0deg)';
+  btn.style.background=open?'rgba(255,255,255,0.1)':'rgba(255,255,255,0.06)';
+  btn.style.borderColor=open?'rgba(46,204,113,0.35)':'rgba(255,255,255,0.14)';
+}
+
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script>
+</body>
+</html>
